@@ -6,11 +6,7 @@ HomeOS turns rooms, furniture, shelves, and containers into searchable coordinat
 
 **[Open the live synthetic demo](https://nikamatveeva.github.io/homeos-personal-inventory/)**
 
-![HomeOS shown on laptop and phone](docs/assets/homeos-devices.png)
-
 ## Product overview
-
-![HomeOS dashboard](docs/assets/homeos-dashboard.png)
 
 HomeOS answers a simple operational question: **where does this object live?** Instead of storing an unstructured list, each item receives a readable address such as `Study · Bookcase A · Shelf 2`.
 
@@ -25,12 +21,6 @@ The interface provides:
 - passwordless Supabase authentication;
 - owner-only database access through row-level security;
 - responsive desktop and mobile layouts.
-
-## Screens
-
-| Inventory | Locations |
-|---|---|
-| ![HomeOS inventory](docs/assets/homeos-inventory.png) | ![HomeOS locations](docs/assets/homeos-locations.png) |
 
 ## Two data modes
 
