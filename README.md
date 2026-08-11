@@ -39,7 +39,9 @@ The public demo runs a deterministic local retrieval flow over synthetic records
 
 ### Mobile interface
 
-![Home OS mobile dashboard](docs/assets/homeos-mobile.png)
+| Home | Library |
+|---|---|
+| ![Home OS mobile dashboard](docs/assets/homeos-mobile.png) | ![Home OS mobile library](docs/assets/homeos-mobile-library.png) |
 
 ## Privacy-safe public edition
 
