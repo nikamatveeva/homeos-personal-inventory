@@ -1,33 +1,30 @@
-export const CATEGORIES = [
-  "library",
-  "wardrobe",
-  "medicine",
-  "documents",
-  "pantry",
-  "other",
-] as const;
+export const CATEGORIES = ["library", "wardrobe", "medicine", "documents", "cosmetics", "other"] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 
-export type InventoryItem = {
+export interface InventoryItem {
   id: string;
   user_id?: string;
   name: string;
   category: Category;
+  subtitle?: string | null;
   location: string;
   details?: string | null;
+  tags: string[];
   quantity: number;
   accent?: string | null;
   created_at: string;
-};
+}
 
-export type NewInventoryItem = Omit<InventoryItem, "id" | "created_at" | "user_id">;
+export type NewInventoryItem = Omit<InventoryItem, "id" | "user_id" | "created_at">;
 
-export type CategoryMeta = {
+export interface CategoryMeta {
   id: Category;
   label: string;
+  navLabel: string;
   singular: string;
   glyph: string;
+  gradient: string;
   color: string;
-  surface: string;
-};
+  soft: string;
+}
