@@ -19,6 +19,28 @@ Home OS keeps six parts of a household in one searchable interface: books, wardr
 - passwordless Supabase authentication;
 - owner-only database access enforced by row-level security.
 
+## Product screens
+
+### Home dashboard
+
+![Home OS dashboard](docs/assets/homeos-dashboard.png)
+
+### Library
+
+![Home OS library](docs/assets/homeos-library.png)
+
+## Built-in AI agent
+
+Home OS includes a conversational inventory agent. A person can ask a natural-language question such as “Where are my spare keys?” and receive the exact saved storage location without navigating through modules or filters.
+
+The public demo runs a deterministic local retrieval flow over synthetic records, so it needs no external AI credential. A private deployment can replace this adapter with an LLM or agent endpoint while keeping database access behind the same authenticated boundary.
+
+![Home OS AI agent finding an object](docs/assets/homeos-ai-agent.png)
+
+### Mobile interface
+
+![Home OS mobile dashboard](docs/assets/homeos-mobile.png)
+
 ## Privacy-safe public edition
 
 This repository is an independent public edition. It contains no records, photographs, documents, environment files, database identifiers, credentials, personal locations, names, or Git history from any private Home OS installation.
