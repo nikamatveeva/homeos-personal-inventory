@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "HomeOS — Personal inventory",
-  description: "A private, self-hostable spatial index for the things in your home.",
+  title: "Home OS — Private home catalog",
+  description: "A self-hostable catalog for books, wardrobe, medicine, documents, cosmetics, and household objects.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,40 +1,43 @@
-# HomeOS
+# Home OS
 
-A private, self-hostable spatial index for the things in your home.
-
-HomeOS turns rooms, furniture, shelves, and containers into searchable coordinates. It can run immediately with synthetic demo data or connect to a Supabase project owned by the person deploying it.
+A privacy-safe, self-hostable edition of a working household catalog.
 
 **[Open the live synthetic demo](https://nikamatveeva.github.io/homeos-personal-inventory/)**
 
-## Product overview
+Home OS keeps six parts of a household in one searchable interface: books, wardrobe, medicine, documents, cosmetics, and everything else. Each record has a human-readable storage location, optional notes and tags, and module-specific context such as an author, brand, or item type.
 
-HomeOS answers a simple operational question: **where does this object live?** Instead of storing an unstructured list, each item receives a readable address such as `Study · Bookcase A · Shelf 2`.
+## Features
 
-The interface provides:
-
-- a spatial dashboard generated from the most-used locations;
-- six inventory collections: library, wardrobe, first aid, documents, pantry, and everything else;
-- global search across names, notes, and locations;
-- category filters and quantity tracking;
-- a location-first view of the home;
-- browser-local demo persistence;
+- six color-coded household modules;
+- home overview with counts and recently added records;
+- cross-module search;
+- precise room / furniture / shelf locations;
+- responsive mobile navigation;
+- light and dark themes;
+- local demo persistence;
+- built-in inventory assistant for the demo;
 - passwordless Supabase authentication;
-- owner-only database access through row-level security;
-- responsive desktop and mobile layouts.
+- owner-only database access enforced by row-level security.
 
-## Two data modes
+## Privacy-safe public edition
 
-### Demo mode
+This repository is an independent public edition. It contains no records, photographs, documents, environment files, database identifiers, credentials, personal locations, names, or Git history from any private Home OS installation.
 
-Demo mode is the default. It needs no account, API key, or database. The application loads a deliberately synthetic inventory and stores any changes in the current browser's `localStorage`.
+All demo data and storage locations are synthetic.
+
+## Data modes
+
+### Demo
+
+The default mode requires no account or database. Changes are stored only in the current browser.
 
 ```env
 NEXT_PUBLIC_DATA_MODE=demo
 ```
 
-### Supabase mode
+### Supabase
 
-Supabase mode is intended for a personal deployment. Each person signs in through a one-time email link and can access only rows carrying their own authenticated user ID.
+For a personal installation, connect a Supabase project you own:
 
 ```env
 NEXT_PUBLIC_DATA_MODE=supabase
@@ -42,11 +45,11 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-No service-role key is used by the application.
+The browser uses only the anonymous public key. A service-role key must never be added to this application.
 
 ## Run locally
 
-Requirements: Node.js 20 or later.
+Requirements: Node.js 20.9 or later.
 
 ```bash
 git clone https://github.com/nikamatveeva/homeos-personal-inventory.git
@@ -56,81 +59,30 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000`. The default configuration starts in demo mode.
+Open `http://localhost:3000`.
 
-## Connect your own Supabase database
+## Connect your database
 
 1. Create a new Supabase project.
-2. Open the SQL Editor and run [`supabase/schema.sql`](supabase/schema.sql).
-3. In **Authentication → URL Configuration**, add your deployment URL as a redirect URL.
+2. Run [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor.
+3. Add your deployment URL to **Authentication → URL Configuration**.
 4. Copy `.env.example` to `.env.local`.
-5. Set `NEXT_PUBLIC_DATA_MODE=supabase`.
-6. Add the project URL and anonymous public key.
-7. Restart or redeploy the application.
+5. Set `NEXT_PUBLIC_DATA_MODE=supabase` and add the public project values.
+6. Restart or redeploy the application.
 
-The SQL migration creates one `items` table and four RLS policies for owner-only select, insert, update, and delete operations.
+The included policies restrict every read and write to rows where `auth.uid() = user_id`.
 
 ## Deploy
 
-HomeOS exports as a static Next.js application and can be deployed to GitHub Pages, Vercel, Netlify, Cloudflare Pages, or any static host. The repository includes a GitHub Pages workflow for the synthetic demo.
-
-For a private deployment:
-
-- add the three environment values from `.env.example`;
-- keep preview and production redirect URLs in the Supabase allowlist;
-- do not add a service-role key;
-- keep real inventory exports and photographs outside the repository.
-
-## Data model
-
-```mermaid
-erDiagram
-    AUTH_USER ||--o{ ITEM : owns
-    AUTH_USER {
-      uuid id PK
-      string email
-    }
-    ITEM {
-      uuid id PK
-      uuid user_id FK
-      string name
-      string category
-      string location
-      string details
-      int quantity
-      string accent
-      timestamptz created_at
-    }
-```
-
-Locations are stored as readable paths instead of a rigid floor-plan hierarchy. This keeps the system usable across apartments, houses, studios, storage units, and other spaces without a migration for every layout change.
-
-## Privacy boundary
-
-This public repository was built as an independent privacy-safe edition. It does not contain data, assets, environment files, database identifiers, document metadata, photographs, or Git history from any private HomeOS installation.
-
-All sample objects and locations are synthetic.
+Home OS exports as a static Next.js application. It can be hosted on GitHub Pages, Vercel, Netlify, Cloudflare Pages, or another static platform. The repository includes a GitHub Pages workflow for the synthetic demo.
 
 ## Technology
 
 - Next.js 16 and React 19
-- TypeScript in strict mode
+- TypeScript
 - Supabase Auth and PostgreSQL
-- Row-level security
-- CSS without a component framework
-
-## Project structure
-
-```text
-src/
-├── app/                 Next.js shell and visual system
-├── components/          HomeOS application UI
-└── lib/                 Types, demo data, and Supabase client
-supabase/
-└── schema.sql           Database schema and RLS policies
-docs/
-└── assets/              Screenshots captured from the running app
-```
+- PostgreSQL row-level security
+- framework-free responsive CSS
 
 ## License
 
